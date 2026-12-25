@@ -155,20 +155,6 @@ const i18n = {
 };
 
 // ═══════════════════════════════════════════════════════
-//  Legal Content
-// ═══════════════════════════════════════════════════════
-const legalContent = {
-  impressum: {
-    de: `<h2>Impressum</h2><h3>Angaben gemäß § 5 DDG</h3><div class="placeholder">⚠ HIER DEINE DATEN EINTRAGEN:<br>Vor- und Nachname<br>Straße Hausnummer<br>PLZ Ort<br>Deutschland</div><h3>Kontakt</h3><div class="placeholder">⚠ E-Mail: deine@email.de</div><h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3><div class="placeholder">⚠ Vor- und Nachname<br>Adresse wie oben</div><h3>Haftung für Inhalte</h3><p>Als Diensteanbieter sind wir gemäß § 7 Abs.1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.</p><h3>Haftung für Links</h3><p>Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben.</p>`,
-    en: `<h2>Legal Notice (Impressum)</h2><h3>Information according to § 5 DDG</h3><div class="placeholder">⚠ INSERT YOUR DETAILS HERE:<br>First and Last Name<br>Street and Number<br>ZIP City<br>Country</div><h3>Contact</h3><div class="placeholder">⚠ Email: your@email.com</div><h3>Responsible for content according to § 18 Abs. 2 MStV</h3><div class="placeholder">⚠ First and Last Name<br>Address as above</div><h3>Liability for Content</h3><p>As a service provider, we are responsible for our own content on these pages in accordance with general legislation pursuant to § 7 (1) DDG.</p><h3>Liability for Links</h3><p>Our site contains links to external websites of third parties over whose content we have no influence.</p>`
-  },
-  datenschutz: {
-    de: `<h2>Datenschutzerklärung</h2><h3>1. Verantwortlicher</h3><div class="placeholder">⚠ HIER DEINE DATEN EINTRAGEN</div><h3>2. Hosting</h3><p>Diese Website wird über <strong>GitHub Pages</strong> gehostet (GitHub Inc., USA). Beim Besuch erfasst GitHub technische Daten in Server-Logfiles (u.a. IP-Adresse). Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub Privacy Statement</a></p><h3>3. Lokale Datenspeicherung</h3><p>Alle Daten werden ausschließlich <strong>lokal in Ihrem Browser</strong> (localStorage) gespeichert. <strong>Keine Daten werden an uns oder Dritte übermittelt.</strong></p><h3>4. Keine Cookies</h3><p>Diese Website verwendet keine Cookies.</p><h3>5. Keine externen Ressourcen</h3><p>Diese Website lädt keine externen Schriftarten, Skripte oder Tracking-Pixel.</p><h3>6. Ihre Rechte</h3><p>Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung (Art. 18), Datenübertragbarkeit (Art. 20), Widerspruch (Art. 21), Beschwerde bei Aufsichtsbehörde (Art. 77 DSGVO).</p>`,
-    en: `<h2>Privacy Policy</h2><h3>1. Data Controller</h3><div class="placeholder">⚠ INSERT YOUR DETAILS HERE</div><h3>2. Hosting</h3><p>Hosted via <strong>GitHub Pages</strong> (GitHub Inc., USA). GitHub collects technical data in server logs (incl. IP address). Legal basis: Art. 6(1)(f) GDPR. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">GitHub Privacy Statement</a></p><h3>3. Local Data Storage</h3><p>All data is stored <strong>exclusively in your browser</strong> (localStorage). <strong>No data is transmitted to us or third parties.</strong></p><h3>4. No Cookies</h3><p>This website does not use cookies.</p><h3>5. No External Resources</h3><p>No external fonts, scripts, or tracking pixels are loaded.</p><h3>6. Your Rights</h3><p>Access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), portability (Art. 20), objection (Art. 21), complaint to supervisory authority (Art. 77 GDPR).</p>`
-  }
-};
-
-// ═══════════════════════════════════════════════════════
 //  State
 // ═══════════════════════════════════════════════════════
 let _nextId = 4;
@@ -757,7 +743,7 @@ function renderStaticLabels() {
 function renderFooter() {
   const f = document.getElementById('appFooter');
   f.className = 'app-footer';
-  f.innerHTML = `<div class="footer-links"><a onclick="openModal('impressum')">${L('footerImpressum')}</a><a onclick="openModal('datenschutz')">${L('footerDatenschutz')}</a></div>`;
+  f.innerHTML = `<div class="footer-links"><a href="https://mindactuate.com/impressum" target="_blank" rel="noopener">${L('footerImpressum')}</a><a href="https://mindactuate.com/datenschutz#weitere-projekte" target="_blank" rel="noopener">${L('footerDatenschutz')}</a></div>`;
 }
 
 function renderMonthSelector() {
@@ -1688,16 +1674,8 @@ async function loadFromHash() {
 }
 
 // ═══════════════════════════════════════════════════════
-//  Modals, Toast, Init
+//  Toast, Init
 // ═══════════════════════════════════════════════════════
-function openModal(type) {
-  const id = type === 'impressum' ? 'modalImpressum' : 'modalDatenschutz';
-  document.getElementById(id+'Content').innerHTML = '<button class="modal-close" onclick="closeModal(\''+id+'\')">×</button>' + legalContent[type][state.lang];
-  document.getElementById(id).classList.add('open');
-}
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-document.addEventListener('keydown', e => { if (e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open')); });
-
 let _toastTimer = null;
 function toast(msg, action) {
   const el = document.getElementById('toast');
